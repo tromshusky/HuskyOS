@@ -1,0 +1,10 @@
+{
+  systemd.services.huskyos-flag-boot-success.after = [ "multi-user.target" ];
+  systemd.services.huskyos-flag-boot-success.wantedBy = [ "multi-user.target" ];
+  systemd.services.huskyos-flag-boot-success.script = ''
+    set -euo pipefail
+    PATH=$PATH:${pkgs.efibootmgr}/bin
+    NEXT_NUM=$(efibootmgr | grep -oP "^Boot\K.{4}(?=..HuskyOS)") # filter it by its Label
+    efibootmgr -n $NEXT_NUM
+  '';
+}

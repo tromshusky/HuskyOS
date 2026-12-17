@@ -1,3 +1,0 @@
-{ ... }:{
-  services.tzupdate.enable = true;
-}

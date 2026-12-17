@@ -1,11 +1,7 @@
-{ lib, ... }:
-let
-  username = "user";
-  user.password = lib.mkDefault "";
-  user.isNormalUser = lib.mkDefault true;
-  user.uid = lib.mkDefault 1000;
-in
 {
-  users.users."${username}" = user;
-  services.displayManager.autoLogin.user = lib.mkDefault username;
+  services.displayManager.autoLogin.user = "user";
+  users.users.user.extraGroups = [ "networkmanager" ];
+  users.users.user.isNormalUser = true;
+  users.users.user.password = "";
+  users.users.user.uid = 1000;
 }
