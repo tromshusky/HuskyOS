@@ -1,4 +1,4 @@
-let
+{ pkgs, lib, config, ... } : let
   updatescript = with pkgs; with config.huskyos; ''
     #!/usr/bin/env -S /bin/sh -c 'export PATH=/run/current-system/sw/bin; cat $0 | unshare -m'
     PATH=/run/current-system/sw/bin:${nix}/bin:${sbctl}/bin; 

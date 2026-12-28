@@ -1,4 +1,4 @@
-{
+{ pkgs, ... }: {
   systemd.services.huskyos-flag-boot-success.after = [ "multi-user.target" ];
   systemd.services.huskyos-flag-boot-success.wantedBy = [ "multi-user.target" ];
   systemd.services.huskyos-flag-boot-success.script = ''
