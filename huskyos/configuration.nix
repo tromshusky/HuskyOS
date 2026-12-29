@@ -5,14 +5,14 @@
      ./bind-mounts.nix
      ./filesystems.nix ./flathub.nix 
      ./gnome.nix
-     ./hardware-configuration.nix ./huskyos-options.nix ./huskyos-update.nix  ./nosudo.nix  ./uki.nix  ./user.nix  ./zram.nix
+     ./huskyos-options.nix ./huskyos-update.nix  ./nosudo.nix  ./uki.nix  ./user.nix  ./zram.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command flakes" ];
 
   environment.systemPackages = [ pkgs.efibootmgr ];
 
-  environment.etc.huskyos.source = huskyos.flakeFolder;
+  environment.etc.huskyos.source = config.huskyos.flakeFolder;
 
   users.users.root.password = "huskyos";
 
