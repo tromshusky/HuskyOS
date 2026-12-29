@@ -3,6 +3,7 @@
   imports =
     [
      ./bind-mounts.nix
+     ./escalation.nix
      ./filesystems.nix ./flathub.nix 
      ./gnome.nix
      ./huskyos-options.nix
