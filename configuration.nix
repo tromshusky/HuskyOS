@@ -5,7 +5,9 @@
      ./bind-mounts.nix
      ./filesystems.nix ./flathub.nix 
      ./gnome.nix
-     ./huskyos-options.nix ./huskyos-update.nix  ./nosudo.nix  ./uki.nix  ./user.nix  ./zram.nix
+     ./huskyos-options.nix
+     ./huskyos-tools.nix
+     ./huskyos-update.nix  ./nosudo.nix  ./uki.nix  ./user.nix  ./zram.nix
     ];
 
   nix.settings.experimental-features = [ "nix-command flakes" ];
