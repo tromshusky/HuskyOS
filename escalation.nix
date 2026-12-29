@@ -9,12 +9,7 @@
     });
   '';
 
-#  systemd.services.huskyos-update.wants = [ "network-online.target" ];
-#  systemd.services.huskyos-update.after = [ "network-online.target" ];
-#  systemd.services.huskyos-update.wantedBy = [ "network-online.target" ];
-#  systemd.services.huskyos-update.enable = true;
-#  systemd.services.huskyos-update.script = ''
-#    PATH=$PATH:${pkgs.flatpak}/bin
-#    doneFile=/var/lib/flatpak/INITIALIZE    touch $doneFile;
-#  '';
+  systemd.services."huskyos-rebase@".enable = true;
+  systemd.services."huskyos-rebase@".serviceConfig.Type = "oneshot";
+  systemd.services."huskyos-rebase@".serviceConfig.ExecStart = "nix build /etc/huskyos#nixosConfigurations.%i.config.system.build.{uki,toplevel} --no-write-lock-file --print-out-paths --no-link";
 }
