@@ -1,11 +1,12 @@
 { pkgs, lib, config, ... } : let
   updatescript = with pkgs; with config.huskyos; ''
     #!/usr/bin/env -S /bin/sh -c 'export PATH=/run/current-system/sw/bin; cat $0 | unshare -m'
-    PATH=/run/current-system/sw/bin:${nix}/bin:${sbctl}/bin; 
+    PATH=/run/current-system/sw/bin:${nix}/bin:${sbctl}/bin;
+    next=HUSKYOS.EFI
     set -euo pipefail
     flakeFolder=.
     echo starting system update script...
-    mkdir --parents /var/lib/sbctl &&
+    mkdir --parents /boot/sbctl /var/lib/sbctl &&
     mount --bind /boot/sbctl /var/lib/sbctl &&
     [ -d /boot/efi/boot ] &&
     echo ...building uki &&
@@ -14,8 +15,8 @@
     cd /boot/efi/boot &&
     if [ -e BOOTX64-unsigned.EFI ]; then rm BOOTX64-unsigned.EFI; fi &&
     cp $uki BOOTX64-unsigned.EFI &&
-    sbctl sign BOOTX64-unsigned.EFI &&
-    mv --verbose --force --no-target-directory BOOTX64-unsigned.EFI BOOTX64_NEXT.EFI &&
+    { sbctl sign BOOTX64-unsigned.EFI || sbctl create-keys ; } &&
+    mv --verbose --force --no-target-directory BOOTX64-unsigned.EFI $next ;
     echo ...done &&
     sleep 5 &&
     echo collecting some garbage... &&
