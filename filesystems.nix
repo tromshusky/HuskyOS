@@ -35,18 +35,5 @@ in
     options = [ "subvol=/" ];
   };
 
-  fileSystems."/systemdata" = {
-    neededForBoot = true;
-    device = BTR;
-    fsType = "btrfs";
-    options = [ "subvol=@huskyos/@systemdata" ];
-  };
-
-  fileSystems."/userfiles" = {
-    device = BTR;
-    fsType = "btrfs";
-    options = [ "subvol=@huskyos/@userfiles" ];
-  };
-
   swapDevices = [ ];
 }
