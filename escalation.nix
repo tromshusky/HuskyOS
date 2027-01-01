@@ -1,6 +1,13 @@
 { config, pkgs, ... }:
 let
   oneshot = command : { enable = true; serviceConfig.Type = "oneshot"; serviceConfig.ExecStart = command; };
+  rebase = pkgs.writeShellScript "huskyos-rebase" ''
+    set -euo pipefail
+    PATH=$PATH:${pkgs.nix}/bin
+    uki=$(nix build /etc/huskyos#nixosConfigurations.$1.config.system.build.{uki,toplevel} --no-write-lock-file --print-out-paths --out-link /nix/var/nix/gcroots/next-system | head -n1)/nixos.efi &&
+    cp $uki /boot/efi/boot/HUSKYOS.EFI &&
+    reboot
+  '';
 in
 {
   # allow all users to invoke an update
@@ -17,7 +24,7 @@ in
     });
   '';
 
-  systemd.services."huskyos-rebase@" = oneshot "nix build /etc/huskyos#nixosConfigurations.%i.config.system.build.{uki,toplevel} --no-write-lock-file --print-out-paths --no-link";
+  systemd.services."huskyos-rebase@" = oneshot "${rebase} %i";
   systemd.services."huskyos-reset-userfiles" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /@huskyos/@userfiles";
   systemd.services."huskyos-reset-systemdata" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /@huskyos/@systemdata";
 }
