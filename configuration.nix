@@ -19,8 +19,6 @@
 
   boot.plymouth.enable = true;
 
-  system.tools.nixos-rebuild.enable = false;
-
   nix.settings.experimental-features = [ "nix-command flakes" ];
 
   environment.systemPackages = [ pkgs.efibootmgr ];

@@ -29,10 +29,10 @@ in
     options = [ "subvol=@huskyos/@nix" ];
   };
 
-  fileSystems."/btr" = {
+  fileSystems."/@huskyos" = {
     device = BTR;
     fsType = "btrfs";
-    options = [ "subvol=/" ];
+    options = [ "subvol=@huskyos" ];
   };
 
   swapDevices = [ ];

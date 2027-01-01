@@ -18,6 +18,6 @@ in
   '';
 
   systemd.services."huskyos-rebase@" = oneshot "nix build /etc/huskyos#nixosConfigurations.%i.config.system.build.{uki,toplevel} --no-write-lock-file --print-out-paths --no-link";
-  systemd.services."huskyos-reset-userfiles" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /btr/@huskyos/@userfiles";
-  systemd.services."huskyos-reset-systemdata" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /btr/@huskyos/@systemdata";
+  systemd.services."huskyos-reset-userfiles" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /@huskyos/@userfiles";
+  systemd.services."huskyos-reset-systemdata" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /@huskyos/@systemdata";
 }

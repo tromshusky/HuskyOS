@@ -1,10 +1,10 @@
 { pkgs, lib, config, ... } : let
   updatescript = with pkgs; with config.huskyos; ''
     #!/usr/bin/env -S /bin/sh -c 'export PATH=/run/current-system/sw/bin; cat $0 | unshare -m'
+    set -euo pipefail
     PATH=/run/current-system/sw/bin:${nix}/bin:${sbctl}/bin;
     next=HUSKYOS.EFI
-    set -euo pipefail
-    flakeFolder=.
+    flakeFolder=/etc/huskyos
     echo starting system update script...
     mkdir --parents /boot/sbctl /var/lib/sbctl &&
     mount --bind /boot/sbctl /var/lib/sbctl &&
