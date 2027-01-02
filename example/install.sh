@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+set -euo pipefail
+
 VERSION=huskyos
 
 git --version >/dev/null || { echo git is not availiable; exit 1; }
