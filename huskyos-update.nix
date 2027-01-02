@@ -4,32 +4,17 @@
 
     set -euo pipefail
 
-    systemctl start huskyos-rebase@${config.networking.hostName} && exit 0 || exit 1;
-
-
-    
-    PATH=/run/current-system/sw/bin:${nix}/bin:${sbctl}/bin;
-    next=HUSKYOS.EFI
-    flakeFolder=/etc/huskyos
-
-
-    echo starting system update script...
-    mkdir --parents /boot/sbctl /var/lib/sbctl &&
-    mount --bind /boot/sbctl /var/lib/sbctl &&
-    [ -d /boot/efi/boot ] &&
-    echo ...building uki &&
-    uki=$(nix build ${flakeFolder}#nixosConfigurations.${config.networking.hostName}.config.system.build.{uki,toplevel} --no-write-lock-file --print-out-paths --out-link /nix/var/nix/gcroots/next-system | head -n1)/nixos.efi &&
-    echo ...installing uki &&
-    cd /boot/efi/boot &&
-    if [ -e BOOTX64-unsigned.EFI ]; then rm BOOTX64-unsigned.EFI; fi &&
-    cp $uki BOOTX64-unsigned.EFI &&
-    { sbctl sign BOOTX64-unsigned.EFI || sbctl create-keys ; } &&
-    mv --verbose --force --no-target-directory BOOTX64-unsigned.EFI $next ;
-    echo ...done &&
-    sleep 5 &&
-    echo collecting some garbage... &&
-    nix-collect-garbage --delete-older-than 3d || { EX="$?"; set +u; exit $EX; };
-    set +u; # suppressing: /etc/bash_logout: line 4: __ETC_BASHLOGOUT_SOURCED: unbound variable
+    mount -t tmpfs tmpfs /tmp
+    cp /etc/huskyos/BTR /tmp/
+    cp /etc/huskyos/EFI /tmp/
+    cp /etc/huskyos/flake.nix /tmp/
+    cp /etc/huskyos/hardware-configuration.nix /tmp/
+    ${pkgs.git}/bin/git clone https://github.com/tromshusky/huskyos /tmp/huskyos
+    uki=$(nix build /etc/huskyos#nixosConfigurations.$VERSION.config.system.build.uki --no-write-lock-file --print-out-paths --out-link /mnt/nix/var/nix/gcroots/backup-uki)/nixos.efi &&
+    nix build /etc/huskyos#nixosConfigurations.$VERSION.config.system.build.uki --no-write-lock-file --print-out-paths --out-link /mnt/nix/var/nix/gcroots/backup-system &&
+    cp $uki /boot/efi/boot/HuskyOS.efi &&
+    echo updated successfully || exit 1;
+    du -s /nix/ | awk '$1 >= 12345678 {system("nix-collect-garbage --delete-older-than 30d")}'; # clean if above 11.8GB
     exit 0;
   '';
 in
