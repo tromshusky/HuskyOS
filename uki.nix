@@ -9,9 +9,9 @@
     efibootmgr -n $NEXT_NUM
   '';
 
-  systemd.user.services.recovery-visual.after = [ "graphical-session.target" ];
-  systemd.user.services.recovery-visual.wantedBy = [ "graphical-session.target" ];
-  systemd.user.services.recovery-visual.script = ''
+  systemd.user.services.huskyos-recovery-visual.after = [ "graphical-session.target" ];
+  systemd.user.services.huskyos-recovery-visual.wantedBy = [ "graphical-session.target" ];
+  systemd.user.services.huskyos-recovery-visual.script = ''
     export PATH=$PATH:/run/current-system/sw/bin:${pkgs.libnotify}/bin
     export XDG_RUNTIME_DIR="/run/user/$(id --user)"
     bootctl --quiet | grep Stub:. | grep -i /efi/boot/bootx64.efi &&
