@@ -4,12 +4,12 @@
     [
 #     "${config.huskyos.flakeFolder}/hardware-configuration-no-filesystems.nix" # cant use config inside imports
      ./bind-mounts.nix
-     ./escalation.nix
      ./filesystems.nix
      ./flathub.nix 
      ./gnome.nix
      ./huskyos-options.nix
      ./huskyos-tools.nix
+     ./huskyos-services.nix
      ./huskyos-update.nix
      ./nosudo.nix
      ./uki.nix

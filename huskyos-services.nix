@@ -1,6 +1,9 @@
 { config, pkgs, ... }:
 let
   oneshot = command : { enable = true; serviceConfig.Type = "oneshot"; serviceConfig.ExecStart = command; };
+
+  bin = name: cmd: pkgs.writeShellScriptBin name cmd;
+
   rebase = pkgs.writeShellScript "huskyos-rebase" ''
     set -euo pipefail
     PATH=$PATH:${pkgs.nix}/bin
@@ -8,6 +11,7 @@ let
     cp $uki /boot/efi/boot/HUSKYOS.EFI &&
     reboot
   '';
+
 in
 {
   # allow all users to invoke an update
@@ -27,4 +31,11 @@ in
   systemd.services."huskyos-rebase@" = oneshot "${rebase} %i";
   systemd.services."huskyos-reset-userfiles" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /@huskyos/@userfiles";
   systemd.services."huskyos-reset-systemdata" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /@huskyos/@systemdata";
+
+  environment.systemPackages = [
+    (pkgs.writeShellScriptBin "huskyos-rebase" "systemctl start huskyos-rebase@$1")
+    (pkgs.writeShellScriptBin "huskyos-update" "systemctl start huskyos-rebase@${config.networking.hostName}")
+    (pkgs.writeShellScriptBin "huskyos-reset-userfiles" "systemctl start huskyos-reset-userfiles")
+    (pkgs.writeShellScriptBin "huskyos-reset-systemdata" "systemctl start huskyos-reset-systemdata")
+  ];
 }
