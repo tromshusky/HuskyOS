@@ -7,7 +7,8 @@ let
   rebase = pkgs.writeShellScript "huskyos-rebase" ''
     set -euo pipefail
     PATH=$PATH:${pkgs.nix}/bin
-    uki=$(nix build /etc/huskyos#nixosConfigurations.$1.config.system.build.{uki,toplevel} --no-write-lock-file --print-out-paths --out-link /nix/var/nix/gcroots/next-system | head -n1)/nixos.efi &&
+    uki=$( nix build /etc/huskyos#nixosConfigurations.$1.config.system.build.uki --no-write-lock-file --print-out-paths --out-link /nix/var/nix/gcroots/next-system-uki )/nixos.efi &&
+    nix build /etc/huskyos#nixosConfigurations.$1.config.system.build.toplevel --no-write-lock-file --print-out-paths --out-link /nix/var/nix/gcroots/next-system &&
     cp $uki /boot/efi/boot/HUSKYOS.EFI &&
     reboot
   '';
