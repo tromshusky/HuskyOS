@@ -4,6 +4,8 @@
 
     set -euo pipefail
 
+    VERSION=$HOSTNAME
+
     mount -t tmpfs tmpfs /tmp
     cp /etc/huskyos/BTR /tmp/
     cp /etc/huskyos/EFI /tmp/
@@ -15,6 +17,7 @@
     cp $uki /boot/efi/boot/HuskyOS.efi &&
     echo updated successfully || exit 1;
     du -s /nix/ | awk '$1 >= 12345678 {system("nix-collect-garbage --delete-older-than 30d")}'; # clean if above 11.8GB
+    set +u;
     exit 0;
   '';
 in
