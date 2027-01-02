@@ -32,11 +32,13 @@ in
   systemd.services."huskyos-rebase@" = oneshot "${rebase} %i";
   systemd.services."huskyos-reset-userfiles" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /@huskyos/@userfiles";
   systemd.services."huskyos-reset-systemdata" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /@huskyos/@systemdata";
+  systemd.services."huskyos-reset-flatpak" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /@huskyos/@flatpak";
 
   environment.systemPackages = [
-    (pkgs.writeShellScriptBin "huskyos-rebase" "systemctl start huskyos-rebase@$1")
-    (pkgs.writeShellScriptBin "huskyos-update" "systemctl start huskyos-rebase@${config.networking.hostName}")
-    (pkgs.writeShellScriptBin "huskyos-reset-userfiles" "systemctl start huskyos-reset-userfiles")
-    (pkgs.writeShellScriptBin "huskyos-reset-systemdata" "systemctl start huskyos-reset-systemdata")
+    (pkgs.writeShellScriptBin "huskyos-rebase" "printf system will reboot afterwards. confirm... && read && systemctl start huskyos-rebase@$1 && reboot")
+    (pkgs.writeShellScriptBin "huskyos-update" "printf system will reboot afterwards. confirm... && read && systemctl start huskyos-rebase@${config.networking.hostName} && reboot")
+    (pkgs.writeShellScriptBin "huskyos-reset-userfiles" "printf system will reboot afterwards. confirm... && read && systemctl start huskyos-reset-userfiles && reboot")
+    (pkgs.writeShellScriptBin "huskyos-reset-systemdata" "printf system will reboot afterwards. confirm... && read && systemctl start huskyos-reset-systemdata && reboot")
+    (pkgs.writeShellScriptBin "huskyos-remove-apps" "printf system will reboot afterwards. confirm... && read && systemctl start huskyos-reset-flatpak && reboot")
   ];
 }
