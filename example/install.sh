@@ -28,4 +28,5 @@ cp /mnt/etc/huskyos/huskyos/example/flake.nix /mnt/etc/huskyos/flake.nix
 uki=$(nix build /etc/huskyos#nixosConfigurations.$VERSION.config.system.build.uki --no-write-lock-file --print-out-paths --out-link /mnt/nix/var/nix/gcroots/backup-uki)/nixos.efi &&
 nix build /etc/huskyos#nixosConfigurations.$VERSION.config.system.build.toplevel --no-write-lock-file --print-out-paths --out-link /mnt/nix/var/nix/gcroots/backup-system &&
 cp /mnt$uki /mnt/boot/efi/boot/BOOTX64.EFI
+cp /mnt/boot/efi/boot/BOOTX64.efi /mnt/boot/efi/boot/HuskyOS.efi
 efibootmgr -C -d "$fsBot" -l "\efi\boot\huskyos.efi" -L HuskyOS 
