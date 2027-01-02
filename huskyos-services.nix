@@ -22,6 +22,7 @@ in
             action.lookup("unit") == "huskyos-update.service" ||
             action.lookup("unit") == "huskyos-reset-userfiles.service" ||
             action.lookup("unit") == "huskyos-reset-systemdata.service" ||
+            action.lookup("unit") == "huskyos-reset-flatpak.service" ||
             action.lookup("unit").startsWith("huskyos-rebase@")
         )) {
           return polkit.Result.YES;
