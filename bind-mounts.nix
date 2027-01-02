@@ -5,15 +5,15 @@
 
     btrfs subvolume create /@huskyos/@systemdata /@huskyos/@flatpak /@huskyos/@userfiles 2>/dev/null || true;
 
-    for dir in  var/lib/flatpak  var/lib/bluetooth  etc/NetworkManager  root ; do
+    mkdir -p         /@huskyos/@flatpak /var/lib/flatpak;
+    mount --bind     /@huskyos/@flatpak /var/lib/flatpak;
+    chmod 0755       /@huskyos/@flatpak /var/lib/flatpak;
+    
+    for dir in var/lib/bluetooth  etc/NetworkManager  root ; do
       mkdir -p       /@huskyos/@systemdata/$dir /$dir;
       mount --bind   /@huskyos/@systemdata/$dir /$dir;
     done;
     chmod 0700       /@huskyos/@systemdata/root /root;
-
-    mkdir -p         /@huskyos/@flatpak /var/lib/flatpak;
-    mount --bind     /@huskyos/@flatpak /var/lib/flatpak;
-    chmod 0755       /@huskyos/@flatpak /var/lib/flatpak;
 
     for dir in  home/user/.cache  home/user/.config  home/user/.local  home/user/.var ; do
       mkdir -p       /@huskyos/@systemdata/$dir /$dir;

@@ -41,8 +41,8 @@ in
     (pkgs.writeShellScriptBin "huskyos-boot-recovery" "printf 'system will reboot. confirm...' && read && systemctl start huskyos-boot-recovery && reboot")
     (pkgs.writeShellScriptBin "huskyos-rebase" "printf 'system will reboot afterwards. confirm...' && read && systemctl start huskyos-rebase@$1 && reboot")
     (pkgs.writeShellScriptBin "huskyos-update" "printf 'system will reboot afterwards. confirm...' && read && systemctl start huskyos-rebase@${config.networking.hostName} && reboot")
-    (pkgs.writeShellScriptBin "huskyos-reset-userfiles" "printf 'system will reboot afterwards. confirm...' && read && systemctl start huskyos-reset-userfiles && reboot")
-    (pkgs.writeShellScriptBin "huskyos-reset-systemdata" "printf 'system will reboot afterwards. confirm...' && read && systemctl start huskyos-reset-systemdata && reboot")
-    (pkgs.writeShellScriptBin "huskyos-remove-apps" "printf 'system will reboot afterwards. confirm...' && read && systemctl start huskyos-reset-flatpak && reboot")
+    (pkgs.writeShellScriptBin "huskyos-reset-userfiles" "printf 'will remove files like Downloads. system will reboot afterwards. confirm...' && read && systemctl start huskyos-reset-userfiles && reboot")
+    (pkgs.writeShellScriptBin "huskyos-reset-systemdata" "printf 'will reset all apps, wifi networks and bluetooth devices. system will reboot afterwards. confirm please...' && read && systemctl start huskyos-reset-systemdata && reboot")
+    (pkgs.writeShellScriptBin "huskyos-remove-apps" "printf 'will remove all apps but keep their userdata. system will reboot afterwards. confirm...' && read && systemctl start huskyos-reset-flatpak && reboot")
   ];
 }
