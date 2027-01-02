@@ -34,7 +34,7 @@
   '';
 in
 {
-  environment.systemPackages = [ (pkgs.writeScriptBin "huskyos-update" updatescript) ];
+#  environment.systemPackages = [ (pkgs.writeScriptBin "huskyos-update" updatescript) ];
   system.tools.nixos-rebuild.enable = false;
   system.autoUpgrade.enable = true;
   system.build.nixos-rebuild = lib.mkForce (pkgs.writeScriptBin "nixos-rebuild" updatescript);
