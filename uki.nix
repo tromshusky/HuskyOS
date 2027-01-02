@@ -8,10 +8,14 @@
     NEXT_NUM=$(efibootmgr | grep -oP "^Boot\K.{4}(?=..HuskyOS)") # filter it by its Label
     efibootmgr -n $NEXT_NUM
   '';
-  systemd.user.services.recovery-visual.after = [ "graphical-session-pre.target" ];
+
+  systemd.user.services.recovery-visual.after = [ "graphical-session.target" ];
   systemd.user.services.recovery-visual.wantedBy = [ "graphical-session.target" ];
   systemd.user.services.recovery-visual.script = ''
-    /run/current-system/sw/bin/bootctl --quiet | grep Stub:. | grep -i /efi/boot/bootx64.efi &&
-    ${pkgs.libnotify}/bin/notify-send --urgency=critical --app-name=HuskyOS "Recovery" "You are booted into the recovery"
+    export PATH=$PATH:/run/current-system/sw/bin:${pkgs.libnotify}/bin
+    export XDG_RUNTIME_DIR="/run/user/$(id --user)"
+    bootctl --quiet | grep Stub:. | grep -i /efi/boot/bootx64.efi &&
+    sleep 5 &&
+    notify-send --urgency=critical --app-name=HuskyOS "Recovery" "You are booted into the recovery"
   '';
 }
