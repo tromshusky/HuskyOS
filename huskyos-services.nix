@@ -23,6 +23,7 @@ in
             action.lookup("unit") == "huskyos-reset-userfiles.service" ||
             action.lookup("unit") == "huskyos-reset-systemdata.service" ||
             action.lookup("unit") == "huskyos-reset-flatpak.service" ||
+            action.lookup("unit") == "huskyos-boot-recovery.service" ||
             action.lookup("unit").startsWith("huskyos-rebase@")
         )) {
           return polkit.Result.YES;
@@ -30,12 +31,14 @@ in
     });
   '';
 
+  systemd.services."huskyos-boot-recovery" = oneshot "${pkgs.efibootmgr}/bin/efibootmgr -N";
   systemd.services."huskyos-rebase@" = oneshot "${rebase} %i";
   systemd.services."huskyos-reset-userfiles" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /@huskyos/@userfiles";
   systemd.services."huskyos-reset-systemdata" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /@huskyos/@systemdata";
   systemd.services."huskyos-reset-flatpak" = oneshot "${pkgs.btrfs-progs}/bin/btrfs subvolume delete /@huskyos/@flatpak";
 
   environment.systemPackages = [
+    (pkgs.writeShellScriptBin "huskyos-boot-recovery" "printf 'system will reboot. confirm...' && read && systemctl start huskyos-boot-recovery && reboot")
     (pkgs.writeShellScriptBin "huskyos-rebase" "printf 'system will reboot afterwards. confirm...' && read && systemctl start huskyos-rebase@$1 && reboot")
     (pkgs.writeShellScriptBin "huskyos-update" "printf 'system will reboot afterwards. confirm...' && read && systemctl start huskyos-rebase@${config.networking.hostName} && reboot")
     (pkgs.writeShellScriptBin "huskyos-reset-userfiles" "printf 'system will reboot afterwards. confirm...' && read && systemctl start huskyos-reset-userfiles && reboot")
